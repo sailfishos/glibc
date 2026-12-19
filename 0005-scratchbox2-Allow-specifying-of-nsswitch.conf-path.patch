@@ -14,7 +14,7 @@ always read /etc/nsswitch.conf from the host.
  1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/nss/nss_database.c b/nss/nss_database.c
-index a7ac32beb9..1b205119b1 100644
+index 076d5a63fecdefc6f183f5c28f817be753628031..ddcf8ccea973d27dc19de15d73e45938225bbc0d 100644
 --- a/nss/nss_database.c
 +++ b/nss/nss_database.c
 @@ -28,6 +28,7 @@
@@ -25,7 +25,7 @@ index a7ac32beb9..1b205119b1 100644
  
  struct nss_database_state
  {
-@@ -303,7 +304,15 @@ static bool
+@@ -296,7 +297,15 @@ static bool
  nss_database_reload (struct nss_database_data *staging,
                       struct file_change_detection *initial)
  {

@@ -1,3 +1,6 @@
+* Sat Dec 19 2026 Matti Lehtimäki <matti.lehtimaki@jolla.com> - 2.44+git1
+- Update to version 2.44. JB#63834
+
 * Thu Nov 5 2026 Matti Lehtimäki <matti.lehtimaki@jolla.com> - 2.41+git6
 - Split locale sources to separate package. JB#65840
 
