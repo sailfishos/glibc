@@ -1,3 +1,6 @@
+* Wed Dec 30 2026 Matti Viljanen <matti.viljanen@jolla.com> - 2.41+git7
+- Update to 2.41 release branch head. JB#66488
+
 * Thu Nov 5 2026 Matti Lehtimäki <matti.lehtimaki@jolla.com> - 2.41+git6
 - Split locale sources to separate package. JB#65840
 

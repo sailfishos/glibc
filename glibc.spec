@@ -5,7 +5,9 @@
 Name: glibc
 
 Summary: GNU C library shared libraries
-Version: 2.41+git6
+# https://sourceware.org/git/?p=glibc.git;a=shortlog;h=refs/heads/release/2.41/master
+# https://sourceware.org/git/?p=glibc.git;a=commit;h=2624c9e31a32ccd61ad179ed0bac5b799399acd4
+Version: 2.41+git7
 Release: 0
 License: LGPLv2+ and LGPLv2+ with exceptions and GPLv2+
 URL: http://www.gnu.org/software/libc/
@@ -21,7 +23,6 @@ Patch6: 0006-scratchbox2-Add-options-to-not-set-any-default-dirs-.patch
 Patch7: 0007-scratchbox2-Add-new-option-rpath-prefix-to-ld.so.patch
 Patch8: 0008-Define-bits-endian.h-instead-of-generating-it.patch
 Patch9: 0009-Revert-elf-Refuse-to-dlopen-PIE-objects-BZ-24323.patch
-Patch10: 0010-posix-Fix-double-free-after-allocation-failure-in-re.patch
 
 Provides: ldconfig
 # The dynamic linker supports DT_GNU_HASH
@@ -415,8 +416,6 @@ install -p -m 644 nss/nsswitch.conf %{glibc_sysroot}/etc/nsswitch.conf
 %ifnarch %{auxarches}
 # This is for ncsd - in glibc 2.2
 install -m 644 nscd/nscd.conf %{glibc_sysroot}/etc
-mkdir -p %{glibc_sysroot}%{_tmpfilesdir}
-install -m 644 nscd/nscd.conf %{buildroot}%{_tmpfilesdir}
 mkdir -p %{glibc_sysroot}/lib/systemd/system
 install -m 644 nscd/nscd.service %{glibc_sysroot}/lib/systemd/system
 %endif
