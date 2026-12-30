@@ -416,8 +416,6 @@ install -p -m 644 nss/nsswitch.conf %{glibc_sysroot}/etc/nsswitch.conf
 %ifnarch %{auxarches}
 # This is for ncsd - in glibc 2.2
 install -m 644 nscd/nscd.conf %{glibc_sysroot}/etc
-mkdir -p %{glibc_sysroot}%{_tmpfilesdir}
-install -m 644 nscd/nscd.conf %{buildroot}%{_tmpfilesdir}
 mkdir -p %{glibc_sysroot}/lib/systemd/system
 install -m 644 nscd/nscd.service %{glibc_sysroot}/lib/systemd/system
 %endif
@@ -1104,7 +1102,6 @@ fi
 %dir %attr(0755,root,root) /var/db/nscd
 /lib/systemd/system/nscd.service
 #/lib/systemd/system/nscd.socket
-%{_tmpfilesdir}/nscd.conf
 %attr(0644,root,root) %verify(not md5 size mtime) %ghost %config(missingok,noreplace) /var/run/nscd/nscd.pid
 %attr(0666,root,root) %verify(not md5 size mtime) %ghost %config(missingok,noreplace) /var/run/nscd/socket
 %attr(0600,root,root) %verify(not md5 size mtime) %ghost %config(missingok,noreplace) /var/run/nscd/passwd
